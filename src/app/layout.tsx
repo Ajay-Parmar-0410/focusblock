@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/layout/navbar";
+import { SwRegister } from "@/components/layout/sw-register";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -59,6 +60,7 @@ export default function RootLayout({
             {children}
           </main>
           <Navbar />
+          <SwRegister />
         </ThemeProvider>
       </body>
     </html>
