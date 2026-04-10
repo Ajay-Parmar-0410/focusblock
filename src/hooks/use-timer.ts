@@ -5,6 +5,7 @@ import { useTimerStore } from "@/stores/timer-store";
 import { useSettingsStore } from "@/stores/settings-store";
 import { useSessionStore } from "@/stores/session-store";
 import { useStreakStore } from "@/stores/streak-store";
+import { useAudio } from "@/hooks/use-audio";
 import type { TimerPhase } from "@/types";
 
 export function useTimer() {
@@ -33,6 +34,7 @@ export function useTimer() {
   const settings = useSettingsStore();
   const addSession = useSessionStore((s) => s.addSession);
   const recordActivity = useStreakStore((s) => s.recordActivity);
+  const { playChime } = useAudio();
   const focusStartTimeRef = useRef<string | null>(null);
 
   const getPhaseSeconds = useCallback(
@@ -90,6 +92,7 @@ export function useTimer() {
     if (remainingSeconds > 0 || !isRunning) return;
     if (phase === "idle") return;
 
+    playChime();
     completeSession();
 
     if (phase === "focus") {
@@ -128,6 +131,7 @@ export function useTimer() {
     remainingSeconds,
     isRunning,
     phase,
+    playChime,
     completeSession,
     currentPlannedTask,
     currentCategory,
